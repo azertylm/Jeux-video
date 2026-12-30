@@ -193,6 +193,15 @@ console.log(`Points 1 à 3 : ${ecrans} écrans contrôlés, aucun défaut.`);
   await onglets(p, 'mobile').nth(1).click(); await p.locator('main .field .btn.sq').nth(1).click(); await p.waitForFunction(() => document.querySelectorAll('main textarea')[1].value === 'Hallo Welt'); assert.equal(await p.evaluate(() => window.rec), 'de-DE');
   await p.context().close(); console.log('Voix et dictée suivent la langue.');
 }
+// 4 quater. Octet ne cache aucun onglet ; le bouton Abonnement mène aux tarifs officiels
+for (const density of ['normal', 'large', 'xlarge']) {
+  const p = await page(VP.mobile, 'fr', { density }); await p.waitForSelector('.ab-octet', { state: 'attached', timeout: 15000 }); await p.addStyleTag({ content: 'html body div#ab-octet.ab-octet{display:flex!important}' }); /* visible sur lidarsol.fr, caché sur alphabette.eu */ await p.waitForTimeout(500);
+  const caches = await p.evaluate(() => [...document.querySelectorAll('.botnav button')].filter((b) => { const r = b.getBoundingClientRect(); return [0.15, 0.5, 0.85].some((k) => !b.contains(document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2))); }).map((b) => b.textContent));
+  assert.deepEqual(caches, [], `onglets cachés (${density})`); assert.match(await p.locator('.ab-abonner').first().getAttribute('href'), /#tarifs$/);
+  if (CAP) await p.screenshot({ path: path.join(CAP, `octet-${density}.png`) });
+  await p.context().close();
+}
+console.log('Octet ne cache aucun onglet.');
 // 5. Impression
 {
   const p = await page(VP.bureau, 'fr', { theme: 'nuit' }); await onglets(p, 'bureau').nth(1).click(); await p.locator('.grid.three .btn').first().click();
