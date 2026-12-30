@@ -10,6 +10,7 @@ html[data-ab-theme='nuit'] {
   --accent: #7dd3fc; --on: #062138; --soft: #0c2742;
   --ok: #052e22; --ok-t: #a7f3d0; --ok-l: #10b981; --wa: #2f1e05; --wa-t: #fde68a; --wa-l: #f59e0b; --bad: #fecaca;
 }
+@view-transition { navigation: auto; }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 16px; scroll-padding: calc(var(--ab-hauteur, 0px) + 1rem) 0 6rem; }
 html.locked { overflow: hidden; }
@@ -118,6 +119,12 @@ html[data-ab-density='large'] .app, html[data-ab-density='xlarge'] .app { paddin
   .botnav { display: none; } .app { padding-bottom: 3rem; }
   .topnav { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.3rem; }
   .topnav button { flex: 1; min-height: 52px; padding: 0.4rem 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.45rem; font-weight: 700; line-height: 1.25; text-align: left; border-bottom: 4px solid transparent; }
+}
+/* Octet, le compagnon du site, se pose au-dessus des onglets : il ne cache aucun bouton. */
+@media (max-width: 899px) {
+  .ab-octet { bottom: calc(74px + env(safe-area-inset-bottom)) !important; }
+  html[data-ab-density='large'] .ab-octet, html[data-ab-density='xlarge'] .ab-octet { bottom: calc(136px + env(safe-area-inset-bottom)) !important; }
+  html[data-ab-density='large'] .toast, html[data-ab-density='xlarge'] .toast { bottom: 8.8rem; }
 }
 .toast { position: fixed; z-index: 60; inset: auto 0.75rem calc(5.2rem + env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; }
 .toast span { background: var(--ink); color: var(--bg); font-weight: 700; padding: 0.7rem 1rem; border-radius: 12px; max-width: 32rem; line-height: 1.4; }
