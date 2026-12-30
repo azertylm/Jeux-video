@@ -1,0 +1,221 @@
+Tu es un architecte produit, game designer pédagogique et développeur front-end expert. Crée une application web complète, autonome, ultra-pédagogique et mobile-first intitulée **« Atelier Jeu IA »** (sous-titre : *Du zéro absolu à ton premier jeu vidéo guidé par l'IA*).
+
+## 1. VISION PRODUIT & PROMESSE HONNÊTE
+Une personne qui n'a **jamais créé de jeu vidéo de sa vie** pose son téléphone à côté de son ordinateur (ou de sa tablette), ouvre cette application et suit pas à pas une méthode de production complète inspirée des workflows modernes de création de jeux par IA (notamment la méthode **Higgsfield MCP + Claude Code** et les workflows de production 3D/multi-agents de **Stefan 3D AI**).
+
+L'application ne prétend pas « fabriquer un jeu AAA en un clic dans le navigateur ». Elle est un **compagnon interactif de conception, de configuration technique, de génération de cahiers des charges (`GAME.md` et `HOW_TO_WORK.md`) et de pilotage étape par étape**, utilisable d'une seule main sur téléphone (avec dictée vocale et lecture audio des consignes pour garder les mains libres sur le clavier de l'ordinateur).
+
+---
+
+## 2. ARCHITECTURE COMPLÈTE EN 6 ONGLETS (BARRE DE NAVIGATION BASSE MOBILE)
+
+### ONGLET 1 : « Mon Parcours & Outils » (5 Profils Réels + Configurateur de Stack)
+Avant d'écrire la moindre consigne, l'utilisateur choisit un **Parcours type** inspiré de vrais projets documentés (avec transparence totale sur le budget, le matériel et le temps), puis peut personnaliser chaque brique logicielle librement. **Tous les tutoriels, prompts et fichiers `.md` des autres onglets s'adaptent dynamiquement aux choix faits ici.**
+
+#### Les 5 Parcours Réels pré-configurés :
+1. **Parcours « 100 % Code Navigateur / 2D-HD » (0 € à 20 €/mois)**
+   - *Inspiration réelle* : jeux 2D-HD / 2.5D pixel-art diorama où chaque décor et personnage est décrit par le code (poids ~3,5 Mo, jouable directement dans un navigateur, 1er prototype en moins d'1 journée, avec éditeur de niveaux intégré).
+   - *Stack* : Gemini (AI Studio / CLI) ou Claude Pro + HTML5 / Canvas / Phaser ou Three.js + Suno/Freesound (gratuit).
+   - *Matériel* : n'importe quel PC, Mac ou même tablette. Aucune installation lourde.
+2. **Parcours « Blender MCP Pur (Zéro IA 3D payante) » (20 € à 100 €)**
+   - *Inspiration réelle* : simulateur cozy 3D (*I Just Wanted to Fish*, démo publiée sur Steam en 2 semaines) où Claude pilote directement **Blender via Blender MCP** pour modéliser les objets 3D sans utiliser aucun générateur d'images/3D payant.
+   - *Stack* : Claude Code (Pro ou Max) + **Blender MCP** + Blender (gratuit) + Godot 4 ou Unity (gratuits).
+   - *Matériel* : PC/Mac de milieu de gamme.
+3. **Parcours « Indé Économe sur Godot 4 » (20 € à 150 € sur plusieurs semaines)**
+   - *Inspiration réelle* : jeu d'exploration/pêche 3D développé sur 11 semaines (*Nightshoal*) en économisant drastiquement les tokens grâce à **une session dédiée par tâche** et un **niveau d'effort adapté** (modèle puissant uniquement pour l'architecture, modèle léger pour les tâches simples), en mixant **Tripo 3D** pour les modèles clés et génération procédurale pour les petits objets.
+   - *Stack* : Claude Code ou Cursor + Godot 4 (open-source, léger) + Tripo3D (crédits gratuits de départ) / Meshy + Blender.
+4. **Parcours « Créateur 3D Hybride (Méthode Stefan 3D AI) » (100 € à 400 €)**
+   - *Inspiration réelle* : prototypes 3D ambitieux dans Unity ou Unreal Engine 5.9 avec assemblage propre dans Blender, **Tripo P2 + Smart UV** (édition des textures UV via Nano Banana / GPT Image pour décliner instantanément des couleurs d'équipes ou d'armures), rigging propre (**AccuRig** ou **Charakuru 2.0** gratuit sur GitHub pour personnages anime), et location ponctuelle d'une VM Cloud GPU 24 Go VRAM (ex. NVIDIA L4 sur Google Cloud — en signalant l'astuce des 300 $ de crédit offerts aux nouveaux comptes) plutôt qu'un achat matériel, en utilisant **des abonnements IA plutôt que la facturation API au token** (qui coûte 5 à 10 fois plus cher).
+   - *Stack* : Claude Code + GPT/Gemini en « second avis / critique » + Higgsfield MCP (ou Tripo P2 + Blender) + Unreal Engine 5.9 / Unity + AccuRig / Charakuru 2.0.
+5. **Parcours « Studio Multi-Agents & Ferme GPU » (500 € à 5 000 €+)**
+   - *Inspiration réelle* : méthode extrême *Tramontane* (12 h chrono, ~30 min d'intervention humaine active, 25 agents Claude Opus 5.6 en mode Auto, Higgsfield MCP, 87 modèles 3D, 8 à 12 GPU NVIDIA RTX PRO 6000 loués à ~98 crédits/h, Unreal Engine 5.9 + Blender, 60 bots testeurs + Agent Juge).
+   - *Avertissement honnête obligatoire (chiffres réels)* : afficher le vrai détail de la facture de la démo de 12 h (**5 112 $ au total** : 436 $ pour 69 h de GPU cloud, 686 $ pour images/3D/vidéos/sons/musique, 76 $ pour les intérieurs visibles par les fenêtres, et **3 913 $ pour 10,12 milliards de tokens Claude**). Montrer aussi la comparaison de Stefan : sur son MMO, le coût au tarif API atteignait ~21 000 $ contre ~4 000 $ réels en combinant abonnements fixes et VM Cloud.
+
+#### Configurateur libre par brique (6 catégories sélectionnables avec fiches comparatives : coût, difficulté, points forts, limites) :
+- **1. Cerveau & Code (Agent principal)** : Claude Code (Opus / Sonnet), Cursor, Gemini CLI / Google AI Studio, Codex (GPT), Windsurf, Mistral Le Chat.
+- **2. Second Avis / Agent Juge (optionnel mais recommandé)** : Même IA dans une session vierge, GPT (Astra), Gemini Vision, ou relecture humaine guidée.
+- **3. Images Conceptuelles (2D)** : Higgsfield MCP (Nano Banana 3 / GPT Image / Cream Pro), Google AI Studio (Imagen), Leonardo AI (gratuit quotidien), Flux local.
+- **4. Génération & Rigging 3D** : Higgsfield MCP (Tripo H3.1 + Meshy + Hunyuan), Tripo3D P2 (avec Smart UV), Meshy, **Blender MCP** (100 % procédural gratuit), **Charakuru 2.0** (rigging anime gratuit GitHub), **AccuRig** (rigging auto gratuit), Kenney.nl / Sketchfab (bibliothèques libres).
+- **5. Moteur de Jeu** : **HTML5 / Phaser / Three.js** (zéro install, web), **Godot 4** (100 % gratuit open-source, léger), **Unity** (polyvalent 2D/3D, souvent plus simple à piloter par IA selon Stefan), **Unreal Engine 5.9** (gratuit jusqu'à 1 M$ de revenus, scripts Python natifs pour agents IA + animations Kimodo intégrées, exigeant en VRAM), **GDevelop** (no-code).
+- **6. Audio & Matériel / GPU** : Higgsfield Audio, Suno / Udio (musique en couches), Freesound.org (bruitages gratuits) | PC/Mac local, Google Cloud VM (NVIDIA L4 24 Go VRAM), RunPod / Vast.ai, Higgsfield Cloud GPU (RTX PRO 6000).
+
+---
+
+### ONGLET 2 : « Les 5 Questions » (LE CŒUR CRÉATIF — ULTRA MIS EN VALEUR)
+Démarrer cet onglet par un bloc pédagogique fort : **« Pourquoi 90 % des jeux IA se ressemblent (et comment éviter le piège) »**.
+Afficher une comparaison visuelle **Avant / Après** interactive tirée de la vidéo :
+- ❌ *Prompt paresseux* : « Fais-moi un jeu de tir zombie hivernal à la première personne » → L'IA génère automatiquement des soldats militaires génériques, un camion d'armée, un fusil d'assaut banal et une mission cliché (« tenir le périmètre »).
+- ✅ *Après les 5 questions* : Une petite ville nordique enneigée d'il y a 100 ans figée en plein marché, un boulanger gelé à la peau bleue qui a l'air fatigué plutôt qu'un monstre à pointes de jeu mobile, un fusil à 3 canons qui projette le joueur en arrière, et un dôme lumineux sur la colline visible de partout.
+
+Créer **6 cartes interactives numérotées** avec sur chaque champ :
+- Un **bouton micro (Dictée vocale `fr-FR` via Web Speech API)** : encourager l'utilisateur à *parler à haute voix* plutôt que taper, exactement comme dans la méthode de la vidéo.
+- Un **bouton « Voir l'exemple de la vidéo »** + **3 autres inspirations de genres** (Jeu cosy d'exploration, Jeu d'enquête/horreur, RPG/aventure) cliquables pour s'inspirer sans copier.
+- Un **interrupteur « Zone Ouverte : laisser l'IA me surprendre ici »** (expliquant que c'est en laissant l'interface ouverte que l'IA a inventé toute seule la barre de vie en **thermomètre** où les bords de l'écran gèlent et où briser un ennemi libère une braise qui réchauffe — empêchant le joueur de se cacher passivement derrière un mur !).
+
+**Les 5 Questions Fondatrices + Zones Ouvertes :**
+1. **Question 1 — « Où suis-je ? » (Le Lieu, l'Époque & le Contraste)**
+   - Champs guidés : Lieu concret & époque, météo/atmosphère, ce que faisaient les gens juste avant le drame (détail vivant), contraste de couleurs/lumières (ex. tempête froide dehors vs fenêtres chaudes allumées).
+   - *Rappel anti-cliché* : « Bannis les bases militaires, donjons gris et villes futuristes vides. Décris une rue vraie qui raconte une histoire. »
+2. **Question 2 — « Qu'est-ce qui me fonce dessus ? » (La Menace, l'Émotion & la Règle Morale)**
+   - Champs guidés : Qui sont les ennemis (des gens/créatures ordinaires détournés ?), quel détail humain les rend mémorables, et **quelle est ta Règle de Tri** (ex. « Certains habitants sont figés pour toujours et on ne leur tire jamais dessus ; d'autres se sont réveillés »).
+   - *Rappel anti-cliché* : « Refuse le premier boss monstrueux à pointes proposé par l'IA : un boulanger gelé au regard fatigué fait 10 fois plus d'effet. »
+3. **Question 3 — « Qu'est-ce que je fais face à ça ? » (Sensations, Armes/Outils & Mouvements)**
+   - Champs guidés : Outil ou arme signature #1 avec un **effet physique mémorable** (ex. fusil 3 canons dont le tir simultané propulse en arrière), outil #2 avec attaque secondaire (ex. marteau avec saut + frappe au sol), mouvement clé (dash / esquive / grappin / ralenti slow-mo / attaque mêlée).
+4. **Question 4 — « Qui suis-je ? » (La Première Seconde de Jeu)**
+   - Champs guidés : Rôle du joueur + **l'accroche immédiate sans tutoriel bavard** (ex. « Je suis le dernier à descendre du train, personne ne m'explique rien, je commence à courir »).
+5. **Question 5 — « Où est-ce que ça se termine ? » (Le Repère Visuel & la Carte en 6 Étapes)**
+   - Champ : **Le Phare / Repère visible de partout** qui remplace les flèches GPS artificielles (ex. un manoir au dôme lumineux en haut de la colline).
+   - **Constructeur visuel d'itinéraire en 6 étapes éditables** (ex. 1. La Gare → 2. La Rue du Marché → 3. La Rivière → 4. Le Dépôt de Tram → 5. La Montée de la Colline → 6. Le Manoir Final).
+6. **Carte 6 — « Mes Zones Ouvertes & Mon Inventaire d'Objets Clés »**
+   - Cases à cocher sur ce que l'IA est autorisée à inventer (le titre du jeu, le design de la barre de vie/HUD, une 3e arme secrète, des ennemis bonus, une météo dynamique).
+   - Mini-liste éditable des **3 à 5 objets uniques (« Hero Assets »)** qui méritent d'être générés 1 par 1 (ex. arme principale, arme secondaire, bâtiment final, un objet insolite comme le clairon ou la pièce de bœuf lancée par le boucher).
+
+---
+
+### ONGLET 3 : « Guide Pas-à-Pas » (CHECKLIST INTERACTIVE COMPLÈTE EN 9 ÉTAPES)
+Un parcours ultra-guidé de zéro au jeu jouable. Chaque étape possède :
+- Une **case à cocher persistante** (`localStorage`) + temps estimé + bouton **« Écouter l'étape »** (synthèse vocale `speechSynthesis` en français pour suivre les mains libres).
+- Des **instructions visuelles exactes** (noms des menus réels entre guillemets) adaptées à la stack choisie dans l'Onglet 1.
+- Des **boîtes « Prompt prêt à copier / dicter »** (copie en 1 clic avec feedback `aria-live`) pré-remplies avec les réponses de l'Onglet 2.
+- Un encart **« Pièges à éviter (retours d'expérience Stefan & Higgsfield) »**.
+
+#### Détail des 9 Étapes obligatoires :
+- **Étape 0 — Préparer son ordinateur & son arborescence locale (Départ zéro)**
+  - Créer le dossier du projet sur le Bureau (ex. `MonJeu/`) et le sous-dossier `MODELS/` avec sous-dossiers par catégorie (`ennemis/`, `figurants/`, `batiments/`, `objets_cles/`, `concepts/`, `audio/`).
+  - Installer les outils gratuits de la stack choisie (ex. Blender, Godot 4 ou Unreal Engine 5.9, Claude Desktop / Claude Code ou Cursor) + rappel sur la VRAM (~24 Go recommandés pour Unreal Engine 5.9 en continu ; alternative PC normal avec Godot/Web ou VM Cloud).
+- **Étape 1 — Connecter les outils (Claude Code + Higgsfield MCP OU Blender MCP / Alternatives)**
+  - **Guide exact Higgsfield MCP (affiché en détail)** :
+    1. Ouvrir Claude (`claude.ai` ou Claude Desktop) → aller dans **« Customize » → « Connectors »**.
+    2. Cliquer sur **« + Add custom connector »**.
+    3. Nommer le connecteur : `Higgsfield`.
+    4. Coller l'URL exacte du serveur MCP : `https://mcp.higgsfield.ai/mcp`.
+    5. Cliquer sur **« Continue »**, se connecter à son compte Higgsfield (**« Log in »**).
+    6. Passer dans l'onglet **« Code » (Claude Code)**, choisir son modèle et activer le mode adapté (mode Auto uniquement si un plafond budget est surveillé, ou validation par étapes pour garder le contrôle).
+    7. Tester la connexion en demandant à Claude de lister ses outils MCP disponibles (images, 3D, vidéo, audio, et GPU cloud si utilisé).
+  - **Guides alternatifs par onglets intégrés** :
+    * *Alternative A : Blender MCP* (pour modéliser en 3D gratuitement via Claude + Blender).
+    * *Alternative B : Mode Manuel 0 € / Indé* (générer images/3D sur Google AI Studio, Meshy ou Tripo3D puis glisser-déposer soi-même les `.glb`/`.fbx` dans `MonJeu/MODELS/`).
+    * *Alternative C : Connecter un second modèle IA en critique* (ex. ouvrir une fenêtre Gemini Vision ou GPT pour relire les captures d'écran du jeu).
+- **Étape 2 — Peindre le monde en 2D avant de coder quoi que ce soit**
+  - Générer d'abord **l'image d'ambiance principale** à partir de la Question 1 (prompt pré-rempli) pour vérifier la lumière, la météo et le repère visuel lointain.
+  - Itérer à la voix tant que l'ambiance n'est pas « waouh » — ne jamais coder avant d'avoir validé le look !
+- **Étape 3 — Pipeline 2D → 3D : Règles de Cadrage, Test Unitaire, Lots & Rangement Auto**
+  - **Les 2 Règles d'Or du Cadrage (avec schémas SVG simples et lisibles)** :
+    * *Personnages* : Corps entier, face caméra, **bras écartés du corps (pose en A ou T)** sinon les bras fusionnent au torse lors de la conversion 3D, **fond gris neutre uni**, rien derrière.
+    * *Bâtiments & Objets* : Vus en entier de trois-quarts/angle avant, **complètement isolés**, aucun décor autour.
+  - **Méthode en 3 vagues (exactement comme la vidéo)** :
+    * *Vague 1 (Calibration)* : Générer **1 personnage test** + **1 bâtiment test** en 2D, vérifier visuellement, puis convertir en 3D (Tripo H3.1 / Tripo P2 ou Meshy, qualité max). Demander à Claude Code de créer le dossier `MODELS/` et d'y télécharger/renommer les fichiers automatiquement.
+    * *Vague 2 (Production de masse en 1 prompt)* : Un seul prompt groupé pour créer les variantes de foule/ennemis et les bâtiments (ex. 17 ennemis actifs, 30 figurants figés dans une action, 35 maisons — ou version allégée 5/5/8 en mode Indé), chacun classé automatiquement dans son sous-dossier.
+    * *Vague 3 (Objets clés 1 par 1)* : Générer individuellement chaque arme, objet spécial et le bâtiment final pour inspecter chaque modèle avant validation.
+  - **Astuces Pro 3D de Stefan 3D AI (dépliables)** :
+    * *Smart UV (Tripo P2)* : une fois un personnage généré avec de bons UVs, éditer sa texture 2D avec Nano Banana / GPT Image pour créer des variantes de couleurs/factions en 10 secondes.
+    * *Stratégie Modulaire & Rigging* : pour un héros ou mécha complexe, générer par pièces séparées et assembler dans Blender ; utiliser **AccuRig** ou **Charakuru 2.0** (anime) pour éviter les « cous cassés » et mauvais poids d'animation ; activer le **Foot IK** dans le moteur pour que les pieds suivent les escaliers et pentes.
+- **Étape 4 — Rédiger `GAME.md` : La Règle du « Vérifiable et Comptable »**
+  - Expliquer la transformation magique : l'humain ne donne que les idées amusantes (~5 réponses) et demande à l'IA de rédiger un brief d'une page (~1 000 mots) où **chaque ligne peut être vérifiée en jouant**.
+  - **Convertisseur interactif « Flou → Testable »** (avec 5 exemples concrets cliquables) :
+    * ❌ *« Rends les niveaux fun »* → ✅ *« Dans chaque quartier : 1 élément à sauter, 1 à escalader, 1 bâtiment à traverser, 1 chemin alternatif et 1 point en hauteur d'où tomber »*.
+    * ❌ *« Fais de beaux graphismes »* → ✅ *« Aucune ombre totalement noire (détails visibles à l'ombre), brouillard de profondeur au loin, routes et rivières courbes jamais en ligne droite, occlusion ambiante (AO) sur les grands murs, accessoires au sol (cailloux, buissons, panneaux lisibles) »*.
+    * ❌ *« Rends les combats dynamiques »* → ✅ *« Chaque tir produit un recul physique mesurable, un ralenti bref sur impact critique, une réaction visuelle de l'ennemi touché et un son distinct »*.
+- **Étape 5 — Préparer `HOW_TO_WORK.md` (LE PROTOCOLE COMPLET DE STEFAN 3D AI)**
+  - Mettre **pleinement en valeur** ce second document essentiel qui explique à l'IA *comment travailler comme un studio*, avec ses **10 règles d'or** détaillées et cochables :
+    1. **Découpage par rôles & dossiers (1 Agent = 1 Métier)** : éviter qu'un seul agent mélange tout (ex. Agent Météo/Lumière, Agent Armes/Physique, Agent Ennemis/Destruction, Agent Niveau/Carte, Agent Audio, Agent UI, Agent Intégration). *En mode solo/indé : 1 session séparée par métier !*
+    2. **Routage des modèles par effort (Économie de tokens)** : confier l'architecture et l'agent chef au modèle le plus fort, et déléguer les sous-tâches simples (UI, renommage, petits scripts, retouches textures) à un modèle moins coûteux ou une session dédiée.
+    3. **Peindre 12 images de référence AVANT de coder** : générer 6 à 12 images cibles du jeu fini (~9 crédits) dans `concepts/` pour que tous les agents (ou toutes tes sessions) visent exactement la même direction artistique.
+    4. **Prototyper les animations & destructions en VIDÉO avant la 3D** : avant de coder un ennemi qui se brise ou court, générer un court clip vidéo IA (~35 crédits) depuis sa photo. Si la vidéo montre un défaut (ex. le boulanger qui se transforme en glaçons ridicules), corriger la vidéo d'abord puis s'en servir de référence pour la 3D et le rigging (ex. prompt 1 phrase : *« Une femme court vite tout droit en relevant sa longue jupe »*).
+    5. **Exiger une Build 1 jouable rapidement (2 à 4 h max)** : un parcours traversable du début à la fin même avec des mannequins de crash-test ou des cubes gris, avant tout polissage.
+    6. **Intégrer un Panneau Admin / Debug dès le début (Astuce Stefan)** : touche secrète ouvrant un menu de test (téléportation par zone, déblocage instantané des armes/pouvoirs, changement d'heure Aube/Midi/Crépuscule/Nuit, invincibilité, Mode Photo) pour tester chaque zone en 10 secondes.
+    7. **Instantanés de progression (Snapshots)** : demander à l'IA de sauvegarder automatiquement des captures d'écran + un mini-rapport à chaque jalon (toutes les 2 h ou tous les X % de budget) pour surveiller sans interrompre.
+    8. **Musique en couches adaptatives + Bruitages** : produire 3 pistes musicales synchronisées (Couche 1 : calme/exploration ; Couche 2 : percussions de poursuite ; Couche 3 : danger maximal) qui s'additionnent dynamiquement en jeu.
+    9. **Test de charge par 60 Bots + Carte de Chaleur (Heatmap)** : lancer des bots automatisés qui courent partout pendant 2 minutes en appuyant sur toutes les touches et enregistrent en rouge tous les endroits où ils restent bloqués (murs, portes trop étroites, trous).
+    10. **L'Agent Juge & la Règle stricte du « Top 10 »** : un agent séparé (idéalement un autre modèle IA ou une session vierge) qui **ne code jamais**. Il inspecte la build face à `GAME.md` et aux 12 peintures de référence, puis écrit **uniquement les 10 pires défauts, du plus grave au moins grave** — empêchant l'IA de polir un lampadaire pendant que la caméra ou un bâtiment est cassé. Puis boucle : Corriger les 10 points → Recompiler → Re-tester → Re-juger.
+- **Étape 6 — Provisionner la puissance (PC Local vs Cloud VM vs Location GPU MCP)**
+  - Comparatif clair : quand un PC suffit (Web, 2D, Godot, petits projets Unity) vs quand louer un GPU cloud devient utile (Unreal Engine 5.9 + agents multiples : soit 1 VM Google Cloud NVIDIA L4 24 Go VRAM, soit plusieurs GPU NVIDIA RTX PRO 6000 via Higgsfield MCP pour que les agents ne fassent pas la queue).
+  - Checklist sécurité budget : fixer un plafond d'alerte, couper les machines louées immédiatement après la build, privilégier les abonnements fixes plutôt que les clés API non plafonnées.
+- **Étape 7 — Lancer la fabrication & Pilotage par jalons**
+  - Le **Prompt de Lancement Maître** (adapté à la stack) : *« Lis d'abord `GAME.md`, puis `HOW_TO_WORK.md`. Les modèles 3D sont dans `MODELS/`. Crée d'abord les images de référence, livre une Build 1 jouable rapidement, puis enchaîne les cycles Bots + Agent Juge avec snapshots réguliers. »*
+  - Guide « Que vérifier à la Build 1 ? » (caméra souris fonctionnelle, collisions, éclairage pas trop sombre, échelle des personnages, boucle début→fin).
+- **Étape 8 — Polissage final (Checklist Qualité Stefan 3D AI) & Publication**
+  - Liste de contrôle avant de montrer son jeu aux joueurs : équilibre des ombres et brume lointaine, matériaux pas trop brillants/plastiques, routes organiques, retours visuels/sonores aux impacts (hit-stop, VFX, audio), écran titre & commandes visibles en bas d'écran, export jouable (Itch.io gratuit, Web/GitHub Pages, ou Steam).
+
+---
+
+### ONGLET 4 : « Mes Documents & Prompts » (GÉNÉRATEUR EXPORTABLE 100 % LOCAL)
+Sans aucune API requise (100 % JavaScript client-side), génère en temps réel à partir des Onglets 1 et 2 et propose **Copier en 1 clic** + **Télécharger `.md`** + **Tout exporter / importer en `.json`** :
+1. **`GAME.md` complet (~800 à 1 200 mots)** :
+   - Synthèse des 5 réponses, boucle de jeu, carte en 6 zones, règles morales/ennemis, sensations des armes/mouvements, **critères vérifiables et comptables automatiquement injectés pour chaque zone**, arborescence exacte du dossier `MODELS/`, et section dédiée **« Zones laissées ouvertes à la créativité de l'IA »**.
+2. **`HOW_TO_WORK.md` complet (Protocole de Stefan 3D AI adapté à la stack choisie)** :
+   - Contient les **10 règles opérationnelles complètes** : découpage en agents/sessions par métier, matrice de routage des modèles, phase obligatoire des 12 peintures de référence, phase vidéo-test avant 3D, exigence Build 1 rapide, spécification du Panneau Admin de debug, règles d'éclairage/matériaux/AO/organicité de Stefan, pipeline audio 3 couches, protocole des 60 bots + heatmap, et **prompt interne complet de l'Agent Juge (règle du Top 10 uniquement, zéro code)**.
+   - S'adapte automatiquement : en mode « 0 € / Indé », transforme les « 25 agents parallèles + 8 GPU » en « Sessions séquentielles spécialisées sur PC local + relecture critique ».
+3. **Bibliothèque complète des 10 Prompts prêts à dicter / copier** :
+   - P1 : Image d'ambiance du monde (Question 1)
+   - P2 : Personnage test en pose A/T sur fond gris neutre (Question 2)
+   - P3 : Conversion 3D qualité max + rangement automatique dans `MODELS/`
+   - P4 : Bâtiment test isolé de trois-quarts + conversion 3D
+   - P5 : Génération en lot de la foule/ennemis et des bâtiments
+   - P6 : Génération 1 par 1 des objets clés (armes, bâtiment final, objets spéciaux)
+   - P7 : Transformation des 5 réponses en `GAME.md` testable
+   - P8 : Génération de la vidéo-test d'animation/destruction & prompt d'animation 1 phrase
+   - P9 : Prompt de lancement maître (`GAME.md` + `HOW_TO_WORK.md` + `MODELS/`)
+   - P10 : Prompt de l'Agent Juge (audit Top 10 sur captures d'écran & build)
+
+---
+
+### ONGLET 5 : « Simulateur Coût & Matériel » (Transparence Totale)
+- **Simulateur interactif honnête** avec curseurs simples :
+  - Format du jeu (Mini-jeu navigateur 2D/2.5D | Prototype 3D 1 niveau | Jeu 3D complet multi-zones)
+  - Méthode d'assets (100 % code/Blender MCP gratuit | Hybride Tripo/Meshy | Gros lot 50–100+ modèles + vidéos + audio)
+  - Stratégie IA (1 abonnement fixe / gratuit | 2–3 abonnements | API intensive multi-agents)
+  - Matériel (Mon PC/Mac | VM Cloud 24 Go VRAM à l'heure | Ferme multi-GPU)
+- Affiche une **fourchette indicative en euros**, le **temps estimé**, la **VRAM recommandée**, et une **comparaison directe avec les vrais chiffres documentés** (le jeu navigateur à ~20 €, le jeu Blender MCP à ~100 €, la démo *Tramontane* 12 h à 5 112 $, et le MMO de Stefan à ~4 000 $ réels vs 21 000 $ API).
+- Mention honnête obligatoire : *« Ordres de grandeur indicatifs basés sur des retours publics réels — pas un devis garanti. »*
+
+---
+
+### ONGLET 6 : « Glossaire & Ressources » (Zéro Jargon + Liens Vérifiés)
+- **Glossaire illustré en langage simple** (recherche instantanée) : MCP, Agent, Mode Auto, Token, Pose en A/T, Mesh, Smart UV, Rigging, Foot IK, Ambient Occlusion (AO), Greybox, Build, Heatmap, Agent Juge, Audio en couches (Stems), VRAM, BYOK.
+- **Annuaire de ressources vérifiées** (liens propres ouvrant dans un nouvel onglet) :
+  - Vidéo de référence Higgsfield AI (`https://youtu.be/ZxOz0cq-Lz4`) et URL MCP (`https://mcp.higgsfield.ai/mcp`)
+  - Chaîne YouTube **Stefan 3D AI** (`https://www.youtube.com/@stefan_3d_ai`), répertoire d'outils 3D IA (`https://top3d.ai`), formations (`https://www.learn3d.ai/`)
+  - Outils gratuits/open-source : Godot Engine, Blender, Unreal Engine, Unity, Charakuru 2.0 (`https://github.com/nanocle/Charakuru`), Kenney.nl, Freesound.org, Itch.io.
+
+---
+
+## 3. CONTRAINTES TECHNIQUES ET DESIGN OBLIGATOIRES (STANDARDS ALPHABETTE)
+
+Tu DOIS respecter scrupuleusement ces 6 règles sans aucune exception :
+
+1. **Barre supérieure exclusive `alphabette-barre.js` :**
+   - N'ajoute AUCUN header personnalisé, AUCUNE navbar fixe en haut, AUCUN menu hamburger, AUCUN bouton de changement de thème (jour/nuit) et AUCUN bandeau de marque dans le HTML.
+   - Inclus `<script src="/alphabette-barre.js" defer></script>` et réserve un `padding-top` propre (`--ab-bar-height: 56px`).
+   - Place les 6 onglets dans une barre de navigation fixe en bas d'écran sur mobile (icône + libellé court lisible, scroll horizontal propre si besoin ou grille 3×2 / barre compacte avec zones ≥ 48 px) et sous la barre globale sur desktop.
+
+2. **Couleur d'accent unique + Synchronisation Jour/Nuit (`data-ab-theme`) :**
+   - Déclare une seule couleur d'accent cohérente via `data-accent` sur `<html>` (ex. `data-accent="#0F52BA"` bleu atelier WCAG AAA, avec variante lumineuse dédiée en mode nuit `#7DD3FC` sur fond sombre).
+   - Écoute `document.documentElement` avec un `MutationObserver` sur l'attribut `data-ab-theme` (`"jour"` / `"nuit"`, défaut `"jour"`) pour basculer instantanément toute la palette CSS. Aucun bouton interne de thème.
+
+3. **Hébergement 100 % statique & Local-First (`localStorage`) :**
+   - 100 % front-end statique (HTML/CSS/JS ou React/Vite compilable sans serveur Node/Express).
+   - Zéro tracking, zéro cookie tiers, zéro serveur requis.
+   - Sauvegarde automatique complète dans `localStorage` sous la clé `ab_atelier_jeu_ia_v1` (stack, 5 questions, parcours 6 étapes, objets clés, zones ouvertes, cases cochées des 9 étapes, curseurs du simulateur) + Export/Import `.json` + bouton « Réinitialiser » avec confirmation explicite.
+   - Si tu ajoutes un assistant optionnel pour affiner les réponses, il doit être 100 % optionnel en mode BYOK (clé API stockée uniquement en `localStorage` local) ; toute l'application doit marcher à 100 % sans aucune clé API.
+
+4. **Honnêteté stricte :**
+   - Zéro faux avis, zéro fausse statistique, zéro faux paiement, zéro simulation trompeuse qui ferait croire que l'appli lance Unreal Engine ou se connecte réellement à Higgsfield depuis le téléphone.
+   - Transparence totale sur les limites de l'IA, la nécessité d'itérer, et les vrais coûts des tokens/GPU.
+
+5. **Accessibilité Mobile-First 360px & WCAG AAA (confortable pour tous, y compris seniors) :**
+   - Pensée d'abord pour un viewport de **360 px de large**, zéro débordement horizontal (`overflow-x: hidden` maîtrisé, jamais de tableaux trop larges sur mobile : utiliser des cartes empilées).
+   - Police **Atkinson Hyperlegible** (chargée avec fallback sans-serif clair), corps de texte ≥ 16 px, interligne ≥ 1.6.
+   - Contrastes strictement supérieurs à **7:1 (WCAG AAA)** en mode `jour` ET en mode `nuit`.
+   - Toutes les cibles tactiles (boutons, onglets, cases à cocher, interrupteurs, micro) mesurent au minimum **48 × 48 px**.
+   - **Dictée vocale (`fr-FR`)** sur les champs créatifs + **Lecture audio (`speechSynthesis` `fr-FR`)** sur chaque étape du guide (avec repli gracieux si non supporté) + notifications accessibles (`aria-live="polite"`).
+
+6. **Checklist de vérification interne avant livraison :**
+   - [ ] 1. Aucun header/navbar/toggle thème en doublon avec `alphabette-barre.js`.
+   - [ ] 2. `MutationObserver` actif sur `data-ab-theme` (`jour`/`nuit`) + contrastes > 7:1 dans les deux modes.
+   - [ ] 3. Rendu propre à 360 px sans aucun scroll horizontal, toutes les cibles tactiles ≥ 48 px.
+   - [ ] 4. Persistance `localStorage` complète + téléchargement réel de `GAME.md`, `HOW_TO_WORK.md` et sauvegarde `.json`.
+   - [ ] 5. Zéro serveur requis en production, zéro fausse promesse, transparence totale sur les 5 parcours et leurs coûts réels.
+   - [ ] 6. Dictée vocale, lecture audio des étapes, copie des 10 prompts en 1 clic et liens de ressources vérifiés fonctionnels.
+
+Rédige toute l'interface en **français clair, vivant, structuré et concret**, en gardant les libellés exacts des menus logiciels entre guillemets (ex. *« Customize → Connectors »*) pour que l'utilisateur les retrouve immédiatement à l'écran. Génère l'application complète maintenant.

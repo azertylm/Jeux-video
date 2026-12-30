@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Jeu IA",
+  "description": "Du zéro absolu à ton premier jeu vidéo guidé par l'IA : choix de stack, méthode des 5 questions, guide en 9 étapes, générateur GAME.md et HOW_TO_WORK.md.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
